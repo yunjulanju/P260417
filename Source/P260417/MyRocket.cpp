@@ -5,6 +5,7 @@
 #include "Components/BoxComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "GameFramework/ProjectileMovementComponent.h"
+#include <Kismet/GameplayStatics.h>
 
 // Sets default values
 AMyRocket::AMyRocket()
@@ -36,6 +37,7 @@ AMyRocket::AMyRocket()
 void AMyRocket::BeginPlay()
 {
 	Super::BeginPlay();
+	OnActorBeginOverlap.AddDynamic(this, &AMyRocket::ProcessActorBeginOverlap);
 	SetLifeSpan(3.0f);
 }
 
@@ -44,5 +46,15 @@ void AMyRocket::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
+}
+
+void AMyRocket::ProcessActorBeginOverlap(AActor* OverlappedActor, AActor* OtherActor)
+{
+	//UE_LOG(LogTemp, Warning, TEXT("OverlapBegin"));
+	if (FireSound)
+	{
+		UGameplayStatics::PlaySoundAtLocation(this,FireSound,GetActorLocation(),GetActorRotation());
+	}	
+	Destroy();
 }
 

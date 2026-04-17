@@ -68,8 +68,6 @@ AMyPlane::AMyPlane()
 	Movement = CreateDefaultSubobject<UFloatingPawnMovement>(TEXT("Movement"));
 	Movement->MaxSpeed = 5000;
 	BoostValue = 0.5f;
-
-	AutoPossessPlayer = EAutoReceiveInput::Player0;
 }
 
 // Called when the game starts or when spawned
@@ -117,7 +115,10 @@ void AMyPlane::Rotate(const FInputActionValue& Value)
 void AMyPlane::Fire()
 {
 	//ARocket::StaticClass()  // UClass* ¹ÝÈ¯
-	GetWorld()->SpawnActor<AMyRocket>(RocketTemplate, Arrow->K2_GetComponentToWorld());
+	if (RocketTemplate)
+	{
+		GetWorld()->SpawnActor<AMyRocket>(RocketTemplate, Arrow->K2_GetComponentToWorld());
+	}	
 }
 
 void AMyPlane::Boost()
