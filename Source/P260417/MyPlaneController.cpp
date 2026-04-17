@@ -14,7 +14,7 @@ void AMyPlaneController::OnPossess(APawn* aPawn)
 	//Super::안해서 input을 받아오지 못한 거였음. 제대로 확인하자
 	Super::OnPossess(aPawn);
 
-	//UE_LOG(LogTemp, Warning, TEXT("OnPossess"));
+	//네트워크때문에 한 것. 안그러면 꺼짐.
 	if (IsLocalController())
 	{
 		//UE_LOG(LogTemp, Warning, TEXT("IsLocalController"));
