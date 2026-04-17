@@ -56,7 +56,7 @@ AMyPlane::AMyPlane()
 
 	SpringArm = CreateDefaultSubobject<USpringArmComponent>(TEXT("SpringArm"));
 	SpringArm->SetupAttachment(Body);
-	SpringArm->SocketOffset = FVector(0, 0, 33.33f);
+	SpringArm->SocketOffset = FVector(0, 0, 40.0f);
 	SpringArm->TargetArmLength = 120.0f;
 	SpringArm->bEnableCameraLag = true;
 	SpringArm->bEnableCameraRotationLag = true;
@@ -68,6 +68,8 @@ AMyPlane::AMyPlane()
 	Movement = CreateDefaultSubobject<UFloatingPawnMovement>(TEXT("Movement"));
 	Movement->MaxSpeed = 5000;
 	BoostValue = 0.5f;
+
+	AutoPossessPlayer = EAutoReceiveInput::Player0;
 }
 
 // Called when the game starts or when spawned
@@ -92,7 +94,7 @@ void AMyPlane::Tick(float DeltaTime)
 void AMyPlane::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
-
+	
 	UEnhancedInputComponent* UIC = Cast<UEnhancedInputComponent>(PlayerInputComponent);
 	if (UIC)
 	{
